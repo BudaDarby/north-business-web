@@ -1,0 +1,655 @@
+{
+  "voz": "es-MX-DaliaNeural",
+  "velocidad": 1.25,
+  "duracion_s": 46.51,
+  "palabras": [
+    {
+      "word": "Le",
+      "start": 0.088,
+      "end": 0.185,
+      "fragmento": 0
+    },
+    {
+      "word": "pusiste",
+      "start": 0.194,
+      "end": 0.521,
+      "fragmento": 0
+    },
+    {
+      "word": "diez",
+      "start": 0.531,
+      "end": 0.781,
+      "fragmento": 0
+    },
+    {
+      "word": "por",
+      "start": 0.79,
+      "end": 0.906,
+      "fragmento": 0
+    },
+    {
+      "word": "ciento",
+      "start": 0.915,
+      "end": 1.175,
+      "fragmento": 0
+    },
+    {
+      "word": "de",
+      "start": 1.185,
+      "end": 1.262,
+      "fragmento": 0
+    },
+    {
+      "word": "descuento",
+      "start": 1.271,
+      "end": 1.665,
+      "fragmento": 0
+    },
+    {
+      "word": "a",
+      "start": 1.675,
+      "end": 1.704,
+      "fragmento": 0
+    },
+    {
+      "word": "tu",
+      "start": 1.713,
+      "end": 1.81,
+      "fragmento": 0
+    },
+    {
+      "word": "producto",
+      "start": 1.819,
+      "end": 2.223,
+      "fragmento": 0
+    },
+    {
+      "word": "Para",
+      "start": 3.356,
+      "end": 3.481,
+      "fragmento": 1
+    },
+    {
+      "word": "ganar",
+      "start": 3.491,
+      "end": 3.751,
+      "fragmento": 1
+    },
+    {
+      "word": "lo",
+      "start": 3.762,
+      "end": 3.835,
+      "fragmento": 1
+    },
+    {
+      "word": "mismo",
+      "start": 3.845,
+      "end": 4.158,
+      "fragmento": 1
+    },
+    {
+      "word": "tienes",
+      "start": 4.418,
+      "end": 4.668,
+      "fragmento": 1
+    },
+    {
+      "word": "que",
+      "start": 4.679,
+      "end": 4.762,
+      "fragmento": 1
+    },
+    {
+      "word": "vender",
+      "start": 4.772,
+      "end": 5.095,
+      "fragmento": 1
+    },
+    {
+      "word": "treinta",
+      "start": 5.106,
+      "end": 5.356,
+      "fragmento": 1
+    },
+    {
+      "word": "y",
+      "start": 5.366,
+      "end": 5.429,
+      "fragmento": 1
+    },
+    {
+      "word": "tres",
+      "start": 5.439,
+      "end": 5.679,
+      "fragmento": 1
+    },
+    {
+      "word": "por",
+      "start": 5.689,
+      "end": 5.835,
+      "fragmento": 1
+    },
+    {
+      "word": "ciento",
+      "start": 5.845,
+      "end": 6.137,
+      "fragmento": 1
+    },
+    {
+      "word": "más",
+      "start": 6.147,
+      "end": 6.501,
+      "fragmento": 1
+    },
+    {
+      "word": "Vendes",
+      "start": 7.858,
+      "end": 8.218,
+      "fragmento": 2
+    },
+    {
+      "word": "a",
+      "start": 8.228,
+      "end": 8.268,
+      "fragmento": 2
+    },
+    {
+      "word": "cien",
+      "start": 8.278,
+      "end": 8.508,
+      "fragmento": 2
+    },
+    {
+      "word": "dólares",
+      "start": 8.518,
+      "end": 8.998,
+      "fragmento": 2
+    },
+    {
+      "word": "Te",
+      "start": 10.002,
+      "end": 10.092,
+      "fragmento": 3
+    },
+    {
+      "word": "cuesta",
+      "start": 10.102,
+      "end": 10.422,
+      "fragmento": 3
+    },
+    {
+      "word": "sesenta",
+      "start": 10.432,
+      "end": 10.912,
+      "fragmento": 3
+    },
+    {
+      "word": "Te",
+      "start": 12.076,
+      "end": 12.181,
+      "fragmento": 4
+    },
+    {
+      "word": "quedan",
+      "start": 12.192,
+      "end": 12.507,
+      "fragmento": 4
+    },
+    {
+      "word": "cuarenta",
+      "start": 12.517,
+      "end": 12.969,
+      "fragmento": 4
+    },
+    {
+      "word": "Con",
+      "start": 14.345,
+      "end": 14.463,
+      "fragmento": 5
+    },
+    {
+      "word": "el",
+      "start": 14.473,
+      "end": 14.562,
+      "fragmento": 5
+    },
+    {
+      "word": "descuento",
+      "start": 14.572,
+      "end": 14.965,
+      "fragmento": 5
+    },
+    {
+      "word": "cobras",
+      "start": 14.975,
+      "end": 15.28,
+      "fragmento": 5
+    },
+    {
+      "word": "noventa",
+      "start": 15.29,
+      "end": 15.704,
+      "fragmento": 5
+    },
+    {
+      "word": "Te",
+      "start": 16.725,
+      "end": 16.834,
+      "fragmento": 6
+    },
+    {
+      "word": "quedan",
+      "start": 16.845,
+      "end": 17.182,
+      "fragmento": 6
+    },
+    {
+      "word": "treinta",
+      "start": 17.193,
+      "end": 17.617,
+      "fragmento": 6
+    },
+    {
+      "word": "Una",
+      "start": 19.116,
+      "end": 19.274,
+      "fragmento": 7
+    },
+    {
+      "word": "cuarta",
+      "start": 19.284,
+      "end": 19.599,
+      "fragmento": 7
+    },
+    {
+      "word": "parte",
+      "start": 19.61,
+      "end": 19.904,
+      "fragmento": 7
+    },
+    {
+      "word": "de",
+      "start": 19.914,
+      "end": 20.03,
+      "fragmento": 7
+    },
+    {
+      "word": "tu",
+      "start": 20.04,
+      "end": 20.114,
+      "fragmento": 7
+    },
+    {
+      "word": "ganancia",
+      "start": 20.124,
+      "end": 20.524,
+      "fragmento": 7
+    },
+    {
+      "word": "desaparecida",
+      "start": 20.776,
+      "end": 21.479,
+      "fragmento": 7
+    },
+    {
+      "word": "Por",
+      "start": 22.864,
+      "end": 22.98,
+      "fragmento": 8
+    },
+    {
+      "word": "eso",
+      "start": 22.989,
+      "end": 23.134,
+      "fragmento": 8
+    },
+    {
+      "word": "vender",
+      "start": 23.143,
+      "end": 23.413,
+      "fragmento": 8
+    },
+    {
+      "word": "diez",
+      "start": 23.422,
+      "end": 23.634,
+      "fragmento": 8
+    },
+    {
+      "word": "por",
+      "start": 23.643,
+      "end": 23.768,
+      "fragmento": 8
+    },
+    {
+      "word": "ciento",
+      "start": 23.778,
+      "end": 24.028,
+      "fragmento": 8
+    },
+    {
+      "word": "más",
+      "start": 24.038,
+      "end": 24.249,
+      "fragmento": 8
+    },
+    {
+      "word": "no",
+      "start": 24.259,
+      "end": 24.393,
+      "fragmento": 8
+    },
+    {
+      "word": "alcanza",
+      "start": 24.403,
+      "end": 24.836,
+      "fragmento": 8
+    },
+    {
+      "word": "Necesitas",
+      "start": 25.963,
+      "end": 26.521,
+      "fragmento": 9
+    },
+    {
+      "word": "vender",
+      "start": 26.531,
+      "end": 26.779,
+      "fragmento": 9
+    },
+    {
+      "word": "un",
+      "start": 26.79,
+      "end": 26.893,
+      "fragmento": 9
+    },
+    {
+      "word": "tercio",
+      "start": 26.903,
+      "end": 27.172,
+      "fragmento": 9
+    },
+    {
+      "word": "más",
+      "start": 27.182,
+      "end": 27.523,
+      "fragmento": 9
+    },
+    {
+      "word": "solo",
+      "start": 28.623,
+      "end": 28.946,
+      "fragmento": 10
+    },
+    {
+      "word": "para",
+      "start": 28.957,
+      "end": 29.125,
+      "fragmento": 10
+    },
+    {
+      "word": "quedar",
+      "start": 29.136,
+      "end": 29.426,
+      "fragmento": 10
+    },
+    {
+      "word": "igual",
+      "start": 29.437,
+      "end": 29.806,
+      "fragmento": 10
+    },
+    {
+      "word": "Y",
+      "start": 31.322,
+      "end": 31.382,
+      "fragmento": 11
+    },
+    {
+      "word": "si",
+      "start": 31.392,
+      "end": 31.482,
+      "fragmento": 11
+    },
+    {
+      "word": "el",
+      "start": 31.492,
+      "end": 31.562,
+      "fragmento": 11
+    },
+    {
+      "word": "descuento",
+      "start": 31.572,
+      "end": 31.952,
+      "fragmento": 11
+    },
+    {
+      "word": "es",
+      "start": 31.962,
+      "end": 32.062,
+      "fragmento": 11
+    },
+    {
+      "word": "del",
+      "start": 32.072,
+      "end": 32.182,
+      "fragmento": 11
+    },
+    {
+      "word": "tamaño",
+      "start": 32.192,
+      "end": 32.492,
+      "fragmento": 11
+    },
+    {
+      "word": "de",
+      "start": 32.502,
+      "end": 32.592,
+      "fragmento": 11
+    },
+    {
+      "word": "tu",
+      "start": 32.602,
+      "end": 32.672,
+      "fragmento": 11
+    },
+    {
+      "word": "ganancia",
+      "start": 32.682,
+      "end": 33.092,
+      "fragmento": 11
+    },
+    {
+      "word": "ya",
+      "start": 33.362,
+      "end": 33.482,
+      "fragmento": 11
+    },
+    {
+      "word": "no",
+      "start": 33.492,
+      "end": 33.582,
+      "fragmento": 11
+    },
+    {
+      "word": "hay",
+      "start": 33.592,
+      "end": 33.702,
+      "fragmento": 11
+    },
+    {
+      "word": "ventas",
+      "start": 33.712,
+      "end": 34.012,
+      "fragmento": 11
+    },
+    {
+      "word": "que",
+      "start": 34.022,
+      "end": 34.102,
+      "fragmento": 11
+    },
+    {
+      "word": "lo",
+      "start": 34.112,
+      "end": 34.182,
+      "fragmento": 11
+    },
+    {
+      "word": "arreglen",
+      "start": 34.192,
+      "end": 34.592,
+      "fragmento": 11
+    },
+    {
+      "word": "Antes",
+      "start": 35.936,
+      "end": 36.196,
+      "fragmento": 12
+    },
+    {
+      "word": "de",
+      "start": 36.206,
+      "end": 36.263,
+      "fragmento": 12
+    },
+    {
+      "word": "bajar",
+      "start": 36.273,
+      "end": 36.542,
+      "fragmento": 12
+    },
+    {
+      "word": "tu",
+      "start": 36.552,
+      "end": 36.629,
+      "fragmento": 12
+    },
+    {
+      "word": "precio",
+      "start": 36.638,
+      "end": 36.956,
+      "fragmento": 12
+    },
+    {
+      "word": "pregúntate",
+      "start": 37.167,
+      "end": 37.725,
+      "fragmento": 12
+    },
+    {
+      "word": "cuántas",
+      "start": 38.867,
+      "end": 39.192,
+      "fragmento": 13
+    },
+    {
+      "word": "ventas",
+      "start": 39.202,
+      "end": 39.487,
+      "fragmento": 13
+    },
+    {
+      "word": "más",
+      "start": 39.497,
+      "end": 39.669,
+      "fragmento": 13
+    },
+    {
+      "word": "necesito",
+      "start": 39.68,
+      "end": 40.117,
+      "fragmento": 13
+    },
+    {
+      "word": "para",
+      "start": 40.127,
+      "end": 40.279,
+      "fragmento": 13
+    },
+    {
+      "word": "que",
+      "start": 40.289,
+      "end": 40.381,
+      "fragmento": 13
+    },
+    {
+      "word": "valga",
+      "start": 40.391,
+      "end": 40.645,
+      "fragmento": 13
+    },
+    {
+      "word": "la",
+      "start": 40.655,
+      "end": 40.747,
+      "fragmento": 13
+    },
+    {
+      "word": "pena",
+      "start": 40.757,
+      "end": 41.092,
+      "fragmento": 13
+    },
+    {
+      "word": "Hice",
+      "start": 42.448,
+      "end": 42.673,
+      "fragmento": 14
+    },
+    {
+      "word": "una",
+      "start": 42.683,
+      "end": 42.842,
+      "fragmento": 14
+    },
+    {
+      "word": "calculadora",
+      "start": 42.852,
+      "end": 43.331,
+      "fragmento": 14
+    },
+    {
+      "word": "gratis",
+      "start": 43.34,
+      "end": 43.707,
+      "fragmento": 14
+    },
+    {
+      "word": "para",
+      "start": 43.716,
+      "end": 43.857,
+      "fragmento": 14
+    },
+    {
+      "word": "saberlo",
+      "start": 43.867,
+      "end": 44.28,
+      "fragmento": 14
+    },
+    {
+      "word": "Está",
+      "start": 44.916,
+      "end": 45.255,
+      "fragmento": 14
+    },
+    {
+      "word": "en",
+      "start": 45.264,
+      "end": 45.33,
+      "fragmento": 14
+    },
+    {
+      "word": "el",
+      "start": 45.339,
+      "end": 45.424,
+      "fragmento": 14
+    },
+    {
+      "word": "enlace",
+      "start": 45.433,
+      "end": 45.837,
+      "fragmento": 14
+    }
+  ]
+}
