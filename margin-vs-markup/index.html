@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margin vs markup calculator | North Business</title>
+<meta name="description" content="Free margin vs markup calculator for small businesses. See why a 30% markup is not a 30% margin, and what price you really need.">
+<meta name="theme-color" content="#0a0d0c">
+<link rel="alternate" hreflang="en" href="https://north-business-web.pages.dev/margin-vs-markup/">
+<link rel="alternate" hreflang="es" href="https://north-business-web.pages.dev/es/margen-vs-recargo/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/norte.css">
+</head>
+<body data-nb-tool="margin-vs-markup">
+<div class="wrap">
+  <header class="top"><a class="brand" href="../">NORTH <b>BUSINESS</b></a><span><a href="../">All tools</a> · <a class="langsw" href="../es/margen-vs-recargo/" hreflang="es" lang="es">Español</a></span></header>
+  <h1>Margin vs markup: <em>which one are you using?</em></h1>
+  <p class="lead">Most owners mix them up and end up underpricing. Enter your cost, set your price any way you like, and the other numbers follow. Calculated in your browser and never saved or sent.</p>
+
+  <div class="grid">
+    <form class="card" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>1. Your cost</legend>
+        <div class="row2">
+          <div class="field"><label for="cost">Cost per unit</label><input id="cost" type="number" inputmode="decimal" min="0" step="any" value="10">
+            <p class="hint">What it costs you each time you sell one: ingredients, packaging, shipping, payment fees.</p></div>
+          <div class="field"><label for="cur">Currency symbol</label><input id="cur" type="text" maxlength="4" value="$"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Set your price one way</legend>
+        <div class="row2">
+          <div class="field"><label for="markup">Markup % (on cost)</label><input id="markup" type="number" inputmode="decimal" min="0" step="any" value="30"></div>
+          <div class="field"><label for="margin">Margin % (on price)</label><input id="margin" type="number" inputmode="decimal" min="0" max="99.9" step="any" value=""></div>
+        </div>
+        <div class="field"><label for="price">Price per unit</label><input id="price" type="number" inputmode="decimal" min="0" step="any" value=""></div>
+        <p class="hint">Change any one of the three. The other two update.</p>
+      </fieldset>
+      <fieldset>
+        <legend>3. Optional</legend>
+        <div class="field"><label for="units">Sales per month</label><input id="units" type="number" inputmode="numeric" min="0" step="1" value="500"></div>
+      </fieldset>
+    </form>
+
+    <div class="sticky"><div class="card" id="out" aria-live="polite"></div></div>
+  </div>
+  <div id="lead"></div>
+  <p class="foot">Educational tool, not financial advice. Results are estimates based on the numbers you enter. Margin here is gross margin on one unit: it does not include fixed costs.</p>
+  <p class="foot">We count visits and tool use anonymously to improve these tools. No ad cookies, and the numbers you type never leave your browser. We honor Do Not Track. If you choose to leave a contact below, we store only that and the tool you used it on.</p>
+</div>
+<script src="strings.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script src="../assets/track.js" defer></script>
+<script src="../assets/lead.js" defer></script>
+</body>
+</html>
