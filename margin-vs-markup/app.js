@@ -18,10 +18,10 @@
     var W = 600, H = 70, costW = Math.max(0, Math.min(1, r.cost / r.price)) * W;
     var profitOk = r.profit > 0;
     if (!profitOk) costW = W;
-    var s = '<rect x="0" y="10" width="' + costW + '" height="34" rx="6" fill="#ff5b6b" opacity=".75"/>';
-    if (profitOk) s += '<rect x="' + costW + '" y="10" width="' + (W - costW) + '" height="34" rx="6" fill="#5be38a" opacity=".85"/>';
-    s += '<text x="10" y="32" fill="#0a0d0c" font-size="14" font-weight="700">' + fmt(LX.barCost, money(r.cost)) + '</text>';
-    if (profitOk && W - costW > 90) s += '<text x="' + (W - 10) + '" y="32" fill="#0a0d0c" font-size="14" font-weight="700" text-anchor="end">' + fmt(LX.barProfit, money(r.profit)) + '</text>';
+    var s = '<rect x="0" y="10" width="' + costW + '" height="34" rx="6" style="fill:var(--red)"/>';
+    if (profitOk) s += '<rect x="' + costW + '" y="10" width="' + (W - costW) + '" height="34" rx="6" style="fill:var(--mint)"/>';
+    s += '<text x="10" y="32" style="fill:var(--on)" font-size="14" font-weight="700">' + fmt(LX.barCost, money(r.cost)) + '</text>';
+    if (profitOk && W - costW > 90) s += '<text x="' + (W - 10) + '" y="32" style="fill:var(--on)" font-size="14" font-weight="700" text-anchor="end">' + fmt(LX.barProfit, money(r.profit)) + '</text>';
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + fmt(LX.barAria, money(r.price), money(r.cost), money(r.profit)) + '">' + s + '</svg>';
   }
 
