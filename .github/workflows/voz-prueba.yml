@@ -3,6 +3,8 @@ on:
   push:
     branches: [prueba-voz]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   voz:
     runs-on: ubuntu-latest
@@ -27,7 +29,11 @@ jobs:
         env:
           VOZ_VELOCIDADES: "1.25,1.5"
         run: python voz_con_tiempos.py es-MX-JorgeNeural es-MX-DaliaNeural es-ES-AlvaroNeural en-US-AndrewMultilingualNeural
-      - uses: actions/upload-artifact@v4
-        with:
-          name: voz
-          path: video/salida
+      - name: Guardar resultados en la rama voz-salida
+        run: |
+          git config user.name "norte-bot"
+          git config user.email "norte-bot@users.noreply.github.com"
+          git checkout -B voz-salida
+          git add -f video/salida
+          git commit -qm "Resultados de voz"
+          git push -f origin voz-salida

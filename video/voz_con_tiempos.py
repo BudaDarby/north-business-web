@@ -67,7 +67,13 @@ async def armar(voz, carpeta, sintetizar_fn=sintetizar, velocidad=1.0):
     tmp = tempfile.mkdtemp()
     pcm, todas, t, tasa = b"", [], 0.0, 24000
     for i, (texto, rate, pitch, pausa) in enumerate(FRAGMENTOS):
-        mp3, palabras = await sintetizar_fn(texto, voz, acelerar(rate, velocidad), pitch)
+        for intento in range(4):            # el servicio a veces corta la conexión: se reintenta
+            try:
+                mp3, palabras = await sintetizar_fn(texto, voz, acelerar(rate, velocidad), pitch)
+                if mp3: break
+            except Exception:
+                if intento == 3: raise
+            await asyncio.sleep(2 * (intento + 1))
         ruta = os.path.join(tmp, f"{i}.wav"); a_wav(mp3, ruta, tasa)
         datos, _, dur = leer_wav(ruta)
         for (p, a, b) in palabras:
