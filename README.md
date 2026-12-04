@@ -23,4 +23,4 @@ Cada herramienta tiene una página por idioma, con su propio texto, pero compart
 
 `assets/lead.js` pinta el formulario opcional (`<div id="lead">`), en el idioma de `<html lang>`. Exige casilla de consentimiento y manda a `functions/api/lead.js` (validación en `lib/lead-core.mjs`), que llama `registrar_lead` en Supabase. Nunca envía los números de la herramienta. Incluye un campo trampa para bots.
 
-Pruebas: `node lib/test-track.mjs`, `node lib/test-lead.mjs`, `node break-even/test.js`.
+Pruebas: `node lib/test-track.mjs`, `node lib/test-lead.mjs`, `node break-even/test.js`, `node margin-vs-markup/test.js`.

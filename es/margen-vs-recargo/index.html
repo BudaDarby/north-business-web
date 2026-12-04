@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de margen vs recargo | North Business</title>
+<meta name="description" content="Calculadora gratis de margen vs recargo para pequeños negocios. Mira por qué un recargo de 30% no es un margen de 30% y qué precio necesitas de verdad.">
+<meta name="theme-color" content="#0a0d0c">
+<link rel="alternate" hreflang="en" href="https://north-business-web.pages.dev/margin-vs-markup/">
+<link rel="alternate" hreflang="es" href="https://north-business-web.pages.dev/es/margen-vs-recargo/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/norte.css">
+</head>
+<body data-nb-tool="margen-vs-recargo">
+<div class="wrap">
+  <header class="top"><a class="brand" href="../">NORTH <b>BUSINESS</b></a><span><a href="../">Todas las herramientas</a> · <a class="langsw" href="../../margin-vs-markup/" hreflang="en" lang="en">English</a></span></header>
+  <h1>Margen vs recargo: <em>¿cuál estás usando?</em></h1>
+  <p class="lead">La mayoría los confunde y termina poniendo precios bajos. Escribe tu costo, fija tu precio como prefieras y los demás números se ajustan. Se calcula en tu navegador y nunca se guarda ni se envía.</p>
+
+  <div class="grid">
+    <form class="card" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>1. Tu costo</legend>
+        <div class="row2">
+          <div class="field"><label for="cost">Costo por unidad</label><input id="cost" type="number" inputmode="decimal" min="0" step="any" value="10">
+            <p class="hint">Lo que te cuesta cada vez que vendes una: ingredientes, empaque, envío, comisiones de pago.</p></div>
+          <div class="field"><label for="cur">Símbolo de moneda</label><input id="cur" type="text" maxlength="4" value="$"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Fija tu precio de una forma</legend>
+        <div class="row2">
+          <div class="field"><label for="markup">Recargo % (sobre el costo)</label><input id="markup" type="number" inputmode="decimal" min="0" step="any" value="30"></div>
+          <div class="field"><label for="margin">Margen % (sobre el precio)</label><input id="margin" type="number" inputmode="decimal" min="0" max="99.9" step="any" value=""></div>
+        </div>
+        <div class="field"><label for="price">Precio por unidad</label><input id="price" type="number" inputmode="decimal" min="0" step="any" value=""></div>
+        <p class="hint">Cambia cualquiera de los tres. Los otros dos se actualizan.</p>
+      </fieldset>
+      <fieldset>
+        <legend>3. Opcional</legend>
+        <div class="field"><label for="units">Ventas al mes</label><input id="units" type="number" inputmode="numeric" min="0" step="1" value="500"></div>
+      </fieldset>
+    </form>
+
+    <div class="sticky"><div class="card" id="out" aria-live="polite"></div></div>
+  </div>
+  <div id="lead"></div>
+  <p class="foot">Herramienta educativa, no es asesoría financiera. Los resultados son estimaciones con los números que escribes. El margen aquí es el margen bruto de una unidad: no incluye costos fijos.</p>
+  <p class="foot">Contamos visitas y uso de las herramientas de forma anónima para mejorarlas. Sin cookies de publicidad, y los números que escribes nunca salen de tu navegador. Respetamos Do Not Track. Si decides dejar un contacto arriba, guardamos solo eso y la herramienta donde lo dejaste.</p>
+</div>
+<script src="strings.js"></script>
+<script src="../../margin-vs-markup/calc.js"></script>
+<script src="../../margin-vs-markup/app.js"></script>
+<script src="../../assets/track.js" defer></script>
+<script src="../../assets/lead.js" defer></script>
+</body>
+</html>
