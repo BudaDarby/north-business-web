@@ -54,3 +54,14 @@ svg{width:100%;height:auto;display:block}
 .vb{padding:12px 14px}.vb h3{margin:6px 0 4px;font-size:17px;line-height:1.25}.vb p{margin:0;color:var(--muted);font-size:13px}
 #watch .note{display:block;color:var(--text)}
 [hidden]{display:none!important}
+/* Captura opcional de contacto */
+.lead{margin:0 0 28px}.lead h2{margin:0 0 6px;font-size:22px}
+.lead .field{max-width:420px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--text);margin:12px 0}
+.chk input{margin-top:3px;flex:none}
+.btnp{background:var(--copper);color:#1a1006;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btnp:disabled{opacity:.6;cursor:default}
+input[type=email],input[type=tel]{width:100%;background:#0c120f;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;font-size:17px}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.langsw{font-size:14px;color:var(--muted)}
+.hint.err{color:var(--red)}
