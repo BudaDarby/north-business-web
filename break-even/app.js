@@ -49,20 +49,20 @@
     var my = Math.max(rev(mx), cost(mx)) * 1.05;
     var X = function (u) { return L + (u / mx) * pw; }, Y = function (v) { return T + ph - (v / my) * ph; };
     var be = r.beUnits, s = '';
-    s += '<polygon points="' + X(0) + ',' + Y(cost(0)) + ' ' + X(be) + ',' + Y(rev(be)) + ' ' + X(0) + ',' + Y(0) + '" fill="#ff5b6b" opacity=".16"/>';
-    s += '<polygon points="' + X(be) + ',' + Y(rev(be)) + ' ' + X(mx) + ',' + Y(rev(mx)) + ' ' + X(mx) + ',' + Y(cost(mx)) + '" fill="#5be38a" opacity=".16"/>';
-    s += '<line x1="' + L + '" y1="' + Y(0) + '" x2="' + (W - R) + '" y2="' + Y(0) + '" stroke="#ffffff33"/>';
-    s += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + Y(0) + '" stroke="#ffffff33"/>';
-    s += '<line x1="' + X(0) + '" y1="' + Y(cost(0)) + '" x2="' + X(mx) + '" y2="' + Y(cost(mx)) + '" stroke="#ff5b6b" stroke-width="3"/>';
-    s += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(mx) + '" y2="' + Y(rev(mx)) + '" stroke="#f4a85c" stroke-width="3"/>';
-    s += '<line x1="' + X(be) + '" y1="' + Y(rev(be)) + '" x2="' + X(be) + '" y2="' + Y(0) + '" stroke="#5be38a" stroke-dasharray="5 5"/>';
-    s += '<circle cx="' + X(be) + '" cy="' + Y(rev(be)) + '" r="7" fill="#5be38a"/>';
+    s += '<polygon points="' + X(0) + ',' + Y(cost(0)) + ' ' + X(be) + ',' + Y(rev(be)) + ' ' + X(0) + ',' + Y(0) + '" style="fill:var(--red)" opacity=".16"/>';
+    s += '<polygon points="' + X(be) + ',' + Y(rev(be)) + ' ' + X(mx) + ',' + Y(rev(mx)) + ' ' + X(mx) + ',' + Y(cost(mx)) + '" style="fill:var(--mint)" opacity=".16"/>';
+    s += '<line x1="' + L + '" y1="' + Y(0) + '" x2="' + (W - R) + '" y2="' + Y(0) + '" style="stroke:var(--axis)"/>';
+    s += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + Y(0) + '" style="stroke:var(--axis)"/>';
+    s += '<line x1="' + X(0) + '" y1="' + Y(cost(0)) + '" x2="' + X(mx) + '" y2="' + Y(cost(mx)) + '" style="stroke:var(--red)" stroke-width="3"/>';
+    s += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(mx) + '" y2="' + Y(rev(mx)) + '" style="stroke:var(--copper)" stroke-width="3"/>';
+    s += '<line x1="' + X(be) + '" y1="' + Y(rev(be)) + '" x2="' + X(be) + '" y2="' + Y(0) + '" style="stroke:var(--mint)" stroke-dasharray="5 5"/>';
+    s += '<circle cx="' + X(be) + '" cy="' + Y(rev(be)) + '" r="7" style="fill:var(--mint)"/>';
     var ta = be / mx > .7 ? 'end' : 'middle';
-    s += '<text x="' + X(be) + '" y="' + (H - 18) + '" fill="#5be38a" font-size="15" font-weight="700" text-anchor="' + ta + '">' + n0(r.beUnitsCeil) + ' ' + esc(unit()) + '</text>';
-    s += '<text x="' + (L + 6) + '" y="' + (Y(cost(0)) - 8) + '" fill="#ff5b6b" font-size="13">' + fmt(LX.chCosts, money(r.fixedTotal)) + '</text>';
-    s += '<text x="' + (W - R) + '" y="' + (Y(rev(mx)) + 18) + '" fill="#f4a85c" font-size="13" text-anchor="end">' + LX.chRevenue + '</text>';
-    s += '<text x="' + (L + 8) + '" y="' + (Y(0) - 8) + '" fill="#ff5b6b" font-size="12" opacity=".9">' + LX.chLoss + '</text>';
-    s += '<text x="' + (W - R - 8) + '" y="' + (Y(0) - 8) + '" fill="#5be38a" font-size="12" text-anchor="end" opacity=".9">' + LX.chProfit + '</text>';
+    s += '<text x="' + X(be) + '" y="' + (H - 18) + '" style="fill:var(--mint)" font-size="15" font-weight="700" text-anchor="' + ta + '">' + n0(r.beUnitsCeil) + ' ' + esc(unit()) + '</text>';
+    s += '<text x="' + (L + 6) + '" y="' + (Y(cost(0)) - 8) + '" style="fill:var(--red)" font-size="13">' + fmt(LX.chCosts, money(r.fixedTotal)) + '</text>';
+    s += '<text x="' + (W - R) + '" y="' + (Y(rev(mx)) + 18) + '" style="fill:var(--copper)" font-size="13" text-anchor="end">' + LX.chRevenue + '</text>';
+    s += '<text x="' + (L + 8) + '" y="' + (Y(0) - 8) + '" style="fill:var(--red)" font-size="12" opacity=".9">' + LX.chLoss + '</text>';
+    s += '<text x="' + (W - R - 8) + '" y="' + (Y(0) - 8) + '" style="fill:var(--mint)" font-size="12" text-anchor="end" opacity=".9">' + LX.chProfit + '</text>';
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + fmt(LX.chAria, n0(r.beUnitsCeil), esc(unit())) + '">' + s + '</svg>';
   }
 
