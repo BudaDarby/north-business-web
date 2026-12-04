@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discount impact calculator: how much more must you sell? | North Business</title>
+<meta name="description" content="Free calculator for small businesses. See how many more sales you need to earn the same profit after a discount, and when a discount can never pay for itself.">
+<meta name="theme-color" content="#0a0d0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<link rel="alternate" hreflang="en" href="https://north-business-web.pages.dev/discount-impact/">
+<link rel="alternate" hreflang="es" href="https://north-business-web.pages.dev/es/impacto-de-un-descuento/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/norte.css">
+</head>
+<body data-nb-tool="discount-impact">
+<div class="wrap">
+  <header class="top"><a class="brand" href="../">NORTH <b>BUSINESS</b></a><span><a href="../">All tools</a> · <a class="langsw" href="../es/impacto-de-un-descuento/" hreflang="es" lang="es">Español</a></span></header>
+  <h1>Discounts: <em>how much more must you sell?</em></h1>
+  <p class="lead">A discount feels small, but it comes out of your profit. Enter your price, your cost and the discount, and see how many extra sales you need just to break even on it. Calculated in your browser and never saved or sent.</p>
+
+  <div class="grid">
+    <form class="card" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>1. Your numbers today</legend>
+        <div class="row2">
+          <div class="field"><label for="price">Selling price per unit</label><input id="price" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
+          <div class="field"><label for="cost">Cost per unit</label><input id="cost" type="number" inputmode="decimal" min="0" step="any" value="60">
+            <p class="hint">What it costs you each time you sell one: ingredients, packaging, shipping, payment fees.</p></div>
+        </div>
+        <div class="field"><label for="cur">Currency symbol</label><input id="cur" type="text" maxlength="4" value="$"></div>
+      </fieldset>
+      <fieldset>
+        <legend>2. The discount</legend>
+        <div class="field"><label for="discount">Discount % off the price</label><input id="discount" type="number" inputmode="decimal" min="0" max="99.9" step="any" value="10"></div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Optional</legend>
+        <div class="field"><label for="units">Sales per month</label><input id="units" type="number" inputmode="numeric" min="0" step="1" value="300"></div>
+      </fieldset>
+    </form>
+
+    <div class="sticky"><div class="card" id="out" aria-live="polite"></div></div>
+  </div>
+  <div id="lead"></div>
+  <p class="foot">Educational tool, not financial advice. Results are estimates based on the numbers you enter. It looks at gross profit per unit and assumes your cost per unit and your fixed costs stay the same.</p>
+  <p class="foot">We count visits and tool use anonymously to improve these tools. No ad cookies, and the numbers you type never leave your browser. We honor Do Not Track. If you choose to leave a contact below, we store only that and the tool you used it on.</p>
+</div>
+<script src="strings.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script src="../assets/track.js" defer></script>
+<script src="../assets/lead.js" defer></script>
+</body>
+</html>

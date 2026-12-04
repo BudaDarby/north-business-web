@@ -23,7 +23,7 @@ Cada herramienta tiene una página por idioma, con su propio texto, pero compart
 
 `assets/lead.js` pinta el formulario opcional (`<div id="lead">`), en el idioma de `<html lang>`. Exige casilla de consentimiento y manda a `functions/api/lead.js` (validación en `lib/lead-core.mjs`), que llama `registrar_lead` en Supabase. Nunca envía los números de la herramienta. Incluye un campo trampa para bots.
 
-Pruebas: `node lib/test-track.mjs`, `node lib/test-lead.mjs`, `node break-even/test.js`, `node margin-vs-markup/test.js`.
+Pruebas: `node lib/test-track.mjs`, `node lib/test-lead.mjs`, `node break-even/test.js`, `node margin-vs-markup/test.js`, `node discount-impact/test.js`.
 
 ## Banco de ideas (módulo 3)
 Tabla `ideas` en Supabase: título, problema, herramienta, ángulo, palabra clave (EN y ES), costo (1 fácil a 5 difícil), potencial (1 a 5), `puntaje = potencial ÷ costo` (calculado), estado (`propuesta`, `aprobada`, `en_construccion`, `publicada`, `descartada`) y notas. Cada herramienta publicada apunta a su idea con `herramientas.idea_id`. Se administra desde `/panel/` (sección "Banco de ideas"). Solo el correo administrador (función `es_admin()`) puede leer y escribir; no se borra, se descarta. Los costos y potenciales son estimaciones: la medición real del tablero las corrige.
