@@ -10,11 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/norte.css">
 </head>
-<body>
+<body data-nb-tool="break-even">
 <div class="wrap">
   <header class="top"><a class="brand" href="../">NORTH <b>BUSINESS</b></a><a href="../">All tools</a></header>
   <h1>How many sales until you <em>actually</em> earn?</h1>
-  <p class="lead">Free break-even calculator. Enter your numbers and see the exact point where you stop losing money. Everything is calculated in your browser, nothing is saved or sent.</p>
+  <p class="lead">Free break-even calculator. Enter your numbers and see the exact point where you stop losing money. Your numbers are calculated in your browser and are never saved or sent.</p>
 
   <div id="watch" data-tool="/break-even"></div>
 
@@ -54,9 +54,11 @@
     <div class="sticky"><div class="card" id="out" aria-live="polite"></div></div>
   </div>
   <p class="foot">Educational tool, not financial advice. Results are estimates based on the numbers you enter. Assumes your prices and variable costs stay constant and fixed costs do not change as you sell more.</p>
+  <p class="foot">We count visits and tool use anonymously to improve these tools. No personal data, no ad cookies, and the numbers you type never leave your browser. We honor Do Not Track.</p>
 </div>
 <script src="calc.js"></script>
 <script src="app.js"></script>
+<script src="../assets/track.js" defer></script>
 <script src="../assets/feed.js" defer></script>
 </body>
 </html>
