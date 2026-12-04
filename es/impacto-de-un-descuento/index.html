@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de impacto de un descuento: ¿cuánto más debes vender? | North Business</title>
+<meta name="description" content="Calculadora gratis para pequeños negocios. Mira cuántas ventas más necesitas para ganar lo mismo después de un descuento, y cuándo un descuento nunca se paga solo.">
+<meta name="theme-color" content="#0a0d0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<link rel="alternate" hreflang="en" href="https://north-business-web.pages.dev/discount-impact/">
+<link rel="alternate" hreflang="es" href="https://north-business-web.pages.dev/es/impacto-de-un-descuento/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/norte.css">
+</head>
+<body data-nb-tool="impacto-de-un-descuento">
+<div class="wrap">
+  <header class="top"><a class="brand" href="../">NORTH <b>BUSINESS</b></a><span><a href="../">Todas las herramientas</a> · <a class="langsw" href="../../discount-impact/" hreflang="en" lang="en">English</a></span></header>
+  <h1>Descuentos: <em>¿cuánto más debes vender?</em></h1>
+  <p class="lead">Un descuento parece pequeño, pero sale de tu ganancia. Escribe tu precio, tu costo y el descuento, y mira cuántas ventas extra necesitas solo para quedar igual. Se calcula en tu navegador y nunca se guarda ni se envía.</p>
+
+  <div class="grid">
+    <form class="card" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>1. Tus números de hoy</legend>
+        <div class="row2">
+          <div class="field"><label for="price">Precio de venta por unidad</label><input id="price" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
+          <div class="field"><label for="cost">Costo por unidad</label><input id="cost" type="number" inputmode="decimal" min="0" step="any" value="60">
+            <p class="hint">Lo que te cuesta cada vez que vendes una: ingredientes, empaque, envío, comisiones de pago.</p></div>
+        </div>
+        <div class="field"><label for="cur">Símbolo de moneda</label><input id="cur" type="text" maxlength="4" value="$"></div>
+      </fieldset>
+      <fieldset>
+        <legend>2. El descuento</legend>
+        <div class="field"><label for="discount">Descuento % sobre el precio</label><input id="discount" type="number" inputmode="decimal" min="0" max="99.9" step="any" value="10"></div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Opcional</legend>
+        <div class="field"><label for="units">Ventas al mes</label><input id="units" type="number" inputmode="numeric" min="0" step="1" value="300"></div>
+      </fieldset>
+    </form>
+
+    <div class="sticky"><div class="card" id="out" aria-live="polite"></div></div>
+  </div>
+  <div id="lead"></div>
+  <p class="foot">Herramienta educativa, no es asesoría financiera. Los resultados son estimaciones con los números que escribes. Mira la ganancia bruta por unidad y supone que tu costo por unidad y tus costos fijos no cambian.</p>
+  <p class="foot">Contamos visitas y uso de las herramientas de forma anónima para mejorarlas. Sin cookies de publicidad, y los números que escribes nunca salen de tu navegador. Respetamos Do Not Track. Si decides dejar un contacto arriba, guardamos solo eso y la herramienta donde lo dejaste.</p>
+</div>
+<script src="strings.js"></script>
+<script src="../../discount-impact/calc.js"></script>
+<script src="../../discount-impact/app.js"></script>
+<script src="../../assets/track.js" defer></script>
+<script src="../../assets/lead.js" defer></script>
+</body>
+</html>
