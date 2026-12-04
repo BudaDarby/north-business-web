@@ -26,6 +26,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .btnp{background:var(--copper);color:var(--on);border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;width:100%}
 .btnp:disabled{opacity:.6;cursor:default}
 .linkbtn{background:none;border:0;color:var(--copper);font:inherit;cursor:pointer;padding:0}
+.sel{background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px}
+textarea{width:100%;background:var(--field);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical;min-height:64px}
+.idea-t{white-space:normal;min-width:260px;max-width:420px}
+.idea-t b{display:block}.idea-t small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.flt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.ok{color:var(--mint);font-size:13px}
+details.nueva{margin:0 0 14px}details.nueva summary{cursor:pointer;color:var(--copper);font-weight:600}
+.f2{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:640px){.f2{grid-template-columns:1fr}}
 .bars{display:flex;align-items:flex-end;gap:6px;height:120px;padding:6px 0 0}
 .bar{flex:1;background:var(--copper2);border-radius:4px 4px 0 0;min-height:2px;position:relative}
 .bar i{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-style:normal;font-size:11px;color:var(--muted)}
@@ -71,6 +79,31 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
     <h2 class="sec">Por plataforma</h2>
     <div class="card scroll" id="t-plat"></div>
+
+    <h2 class="sec">Banco de ideas</h2>
+    <div class="stat-row" id="ideas-tot"></div>
+    <details class="nueva card">
+      <summary>+ Agregar una idea</summary>
+      <form id="nueva-idea" autocomplete="off" style="margin-top:12px">
+        <div class="field"><label for="i-titulo">Título (obligatorio)</label><input id="i-titulo" type="text" maxlength="120" required></div>
+        <div class="field"><label for="i-problema">Problema que resuelve</label><textarea id="i-problema" maxlength="600"></textarea></div>
+        <div class="field"><label for="i-herr">Herramienta</label><textarea id="i-herr" maxlength="600"></textarea></div>
+        <div class="field"><label for="i-ang">Ángulo del vídeo</label><textarea id="i-ang" maxlength="600"></textarea></div>
+        <div class="f2">
+          <div class="field"><label for="i-kw">Palabra clave (inglés)</label><input id="i-kw" type="text" maxlength="120"></div>
+          <div class="field"><label for="i-kwes">Palabra clave (español)</label><input id="i-kwes" type="text" maxlength="120"></div>
+        </div>
+        <div class="f2">
+          <div class="field"><label for="i-costo">Costo de construirla (1 fácil, 5 difícil)</label><select class="sel" id="i-costo"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
+          <div class="field"><label for="i-pot">Potencial (1 bajo, 5 alto)</label><select class="sel" id="i-pot"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+        </div>
+        <button class="btnp" type="submit" style="width:auto">Guardar idea</button> <span id="i-msg" class="hint" role="status"></span>
+      </form>
+    </details>
+    <div class="flt"><label for="i-filtro" style="margin:0">Mostrar</label>
+      <select class="sel" id="i-filtro"><option value="activas">Propuestas y aprobadas</option><option value="todas">Todas</option><option value="propuesta">Solo propuestas</option><option value="aprobada">Solo aprobadas</option><option value="en_construccion">En construcción</option><option value="publicada">Publicadas</option><option value="descartada">Descartadas</option></select>
+      <span class="hint">Puntaje = potencial ÷ costo. Mayor puntaje, antes en la fila.</span></div>
+    <div class="card scroll" id="t-ideas"></div>
 
     <p class="foot">Conteos anónimos. Los visitantes se cuentan por un identificador aleatorio guardado en su navegador; “regresaron” son los que volvieron en otro día.</p>
   </main>
