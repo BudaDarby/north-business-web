@@ -110,11 +110,93 @@
       (ev.length >= 5000 ? ' · se muestran solo los últimos 5000 eventos' : '');
   }
 
+
+  // ---------- Banco de ideas ----------
+  var ESTADOS = [['propuesta', 'Propuesta'], ['aprobada', 'Aprobada'], ['en_construccion', 'En construcción'], ['publicada', 'Publicada'], ['descartada', 'Descartada']];
+  var ideas = [];
+
+  function select(opts, valor, onChange) {
+    var s = el('select', null, 'sel');
+    opts.forEach(function (o) { var op = el('option', o[1]); op.value = o[0]; if (String(o[0]) === String(valor)) op.selected = true; s.appendChild(op); });
+    s.addEventListener('change', function () { onChange(s); });
+    return s;
+  }
+
+  function guardarCampo(id, cambios, celda) {
+    db.from('ideas').update(cambios).eq('id', id).then(function (r) {
+      var aviso = celda.querySelector('.ok') || celda.appendChild(el('span', '', 'ok'));
+      if (r.error) { aviso.textContent = ' No se guardó'; aviso.style.color = 'var(--red)'; return; }
+      aviso.style.color = ''; aviso.textContent = ' Guardado';
+      var i = ideas.find(function (x) { return x.id === id; }); if (i) Object.assign(i, cambios);
+      pintarIdeasTotales();
+      setTimeout(function () { aviso.textContent = ''; }, 1800);
+    });
+  }
+
+  function pintarIdeasTotales() {
+    var n = {}; ideas.forEach(function (i) { n[i.estado] = (n[i.estado] || 0) + 1; });
+    var t = $('ideas-tot'); t.textContent = '';
+    ESTADOS.forEach(function (e) { t.appendChild(stat(String(n[e[0]] || 0), e[1].toLowerCase() + (e[0] === 'en_construccion' ? '' : 's'))); });
+  }
+
+  function pintarIdeas() {
+    var f = $('i-filtro').value;
+    var filas = ideas.filter(function (i) {
+      if (f === 'todas') return true;
+      if (f === 'activas') return i.estado === 'propuesta' || i.estado === 'aprobada';
+      return i.estado === f;
+    });
+    var host = $('t-ideas'); host.textContent = '';
+    if (!filas.length) { host.appendChild(el('p', 'No hay ideas con este filtro.', 'empty')); return; }
+    var t = el('table'), th = el('thead'), tr = el('tr');
+    [['Idea', 0], ['Costo', 1], ['Potencial', 1], ['Puntaje', 1], ['Estado', 0], ['Palabra clave (EN / ES)', 0]].forEach(function (c) { tr.appendChild(el('th', c[0], c[1] ? 'n' : '')); });
+    th.appendChild(tr); t.appendChild(th);
+    var tb = el('tbody');
+    filas.forEach(function (i) {
+      var r = el('tr'), c1 = el('td', null, 'idea-t');
+      c1.appendChild(el('b', i.titulo));
+      if (i.herramienta) c1.appendChild(el('small', 'Herramienta: ' + i.herramienta));
+      if (i.angulo) c1.appendChild(el('small', 'Ángulo: ' + i.angulo));
+      if (i.problema) c1.appendChild(el('small', 'Problema: ' + i.problema));
+      if (i.notas) c1.appendChild(el('small', 'Nota: ' + i.notas));
+      r.appendChild(c1);
+      var nums = [[1, 2, 3, 4, 5].map(function (n) { return [n, String(n)]; })][0];
+      var c2 = el('td', null, 'n'); c2.appendChild(select(nums, i.costo_estimado, function (s) { guardarCampo(i.id, { costo_estimado: +s.value }, c2); }));
+      var c3 = el('td', null, 'n'); c3.appendChild(select(nums, i.potencial_estimado, function (s) { guardarCampo(i.id, { potencial_estimado: +s.value }, c3); }));
+      var c4 = el('td', i.puntaje === null || i.puntaje === undefined ? '–' : String(Math.round(i.puntaje * 10) / 10), 'n');
+      var c5 = el('td'); c5.appendChild(select(ESTADOS, i.estado, function (s) { guardarCampo(i.id, { estado: s.value }, c5); }));
+      var c6 = el('td', [i.palabra_clave, i.palabra_clave_es].filter(Boolean).join(' / ') || '–'); c6.style.whiteSpace = 'normal';
+      [c2, c3, c4, c5, c6].forEach(function (c) { r.appendChild(c); });
+      tb.appendChild(r);
+    });
+    t.appendChild(tb); host.appendChild(t);
+  }
+
+  async function cargarIdeas() {
+    var r = await db.from('ideas').select('*').order('puntaje', { ascending: false }).order('creado_en', { ascending: true });
+    if (r.error) { $('t-ideas').textContent = ''; $('t-ideas').appendChild(el('p', 'No se pudieron leer las ideas: ' + r.error.message, 'empty')); return; }
+    ideas = r.data; pintarIdeasTotales(); pintarIdeas();
+  }
+
+  $('i-filtro').addEventListener('change', pintarIdeas);
+  $('nueva-idea').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var v = function (id) { var x = $(id).value.trim(); return x === '' ? null : x; };
+    var titulo = v('i-titulo'); if (!titulo) return;
+    var r = await db.from('ideas').insert({
+      titulo: titulo, problema: v('i-problema'), herramienta: v('i-herr'), angulo: v('i-ang'),
+      palabra_clave: v('i-kw'), palabra_clave_es: v('i-kwes'),
+      costo_estimado: +$('i-costo').value, potencial_estimado: +$('i-pot').value, estado: 'propuesta'
+    });
+    $('i-msg').textContent = r.error ? 'No se guardó: ' + r.error.message : 'Idea guardada.';
+    if (!r.error) { $('nueva-idea').reset(); cargarIdeas(); }
+  });
+
   function mostrar(sesion) {
     $('login').hidden = !!sesion;
     $('app').hidden = !sesion;
     $('quien').textContent = sesion ? sesion.user.email : '';
-    if (sesion) cargar();
+    if (sesion) { cargar(); cargarIdeas(); }
   }
 
   async function iniciar() {
@@ -143,7 +225,7 @@
     btn.disabled = false;
   });
   $('salir').addEventListener('click', function () { db.auth.signOut(); });
-  $('recargar').addEventListener('click', cargar);
+  $('recargar').addEventListener('click', function () { cargar(); cargarIdeas(); });
 
   iniciar();
 })();
