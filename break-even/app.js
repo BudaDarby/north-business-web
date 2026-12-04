@@ -3,6 +3,7 @@
   var prods = $('prods'), out = $('out');
   var DEFAULT = [{ name: 'Coffee', price: 4, cost: 1.2, share: 100 }];
   var MAX = 5;
+  var edited = false; // el evento "resultado" solo cuenta cuando la persona cambió algún número
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -72,6 +73,7 @@
       return;
     }
     if (r.fixedTotal <= 0) { out.innerHTML = '<p class="err">Add your fixed costs to see your break-even point.</p><p>Rent, lease, loan payments, software, insurance, and your own pay if you want to take one.</p>'; return; }
+    if (edited && window.NB) window.NB.track('resultado'); // solo avisa que se usó; nunca envía los números
     h += '<p style="margin:0;color:var(--muted)">You break even at</p>';
     h += '<div class="big">' + n0(r.beUnitsCeil) + '<small>' + u + ' per month</small></div>';
     h += '<div class="kpis">';
@@ -94,6 +96,6 @@
 
   DEFAULT.forEach(addRow);
   $('add').onclick = function () { if (prods.children.length < MAX) { addRow({ name: 'Product ' + (prods.children.length + 1), price: '', cost: '', share: 0 }); sync(); } };
-  $('f').addEventListener('input', render);
+  $('f').addEventListener('input', function () { edited = true; render(); });
   sync();
 })();
