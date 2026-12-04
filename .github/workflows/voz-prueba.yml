@@ -1,0 +1,32 @@
+name: voz-prueba
+on:
+  push:
+    branches: [prueba-voz]
+  workflow_dispatch:
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install edge-tts
+      - name: Diagnóstico del servicio de voz
+        run: |
+          python - <<'PY'
+          import asyncio, edge_tts
+          async def m():
+              v = await asyncio.wait_for(edge_tts.list_voices(), 30)
+              print('voces disponibles:', len(v))
+          asyncio.run(m())
+          PY
+      - name: Generar voz en varias velocidades
+        working-directory: video
+        env:
+          VOZ_VELOCIDADES: "1.25,1.5"
+        run: python voz_con_tiempos.py es-MX-JorgeNeural es-MX-DaliaNeural es-ES-AlvaroNeural en-US-AndrewMultilingualNeural
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voz
+          path: video/salida
