@@ -2,6 +2,7 @@
 # Cada fragmento se sintetiza aparte (velocidad y tono propios), se une con silencios exactos
 # y se calculan los tiempos de cada palabra sobre la linea de tiempo final.
 #
+# Sin argumentos usa la voz y la velocidad de config_voz.json (la elegida). Con argumentos, prueba esas voces.
 # Uso en tu Mac:
 #   pip3 install edge-tts          (y ffmpeg: brew install ffmpeg, si no lo tienes)
 #   python3 voz_con_tiempos.py                      -> prueba las voces de la lista VOCES
@@ -90,12 +91,23 @@ async def armar(voz, carpeta, sintetizar_fn=sintetizar, velocidad=1.0):
     shutil.rmtree(tmp, ignore_errors=True)
     return t, todas
 
+def cargar_config():
+    """Lee config_voz.json (junto al script): la voz y la velocidad elegidas. Devuelve {} si no existe."""
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config_voz.json")
+    try:
+        return json.load(open(ruta, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
 async def main():
     if not shutil.which("ffmpeg"):
         sys.exit("Falta ffmpeg. En Mac: brew install ffmpeg")
     # VOZ_VELOCIDADES="1,1.25,1.5" genera una carpeta por voz y velocidad (por defecto solo 1).
-    velocidades = [float(x) for x in os.environ.get("VOZ_VELOCIDADES", "1").split(",")]
-    for voz in (sys.argv[1:] or VOCES):
+    cfg = cargar_config()
+    por_defecto = str(cfg.get("velocidad", 1))
+    velocidades = [float(x) for x in os.environ.get("VOZ_VELOCIDADES", por_defecto).split(",")]
+    voces = sys.argv[1:] or ([cfg["voz"]] if cfg.get("voz") else VOCES)
+    for voz in voces:
       for vel in velocidades:
         nombre = voz if vel == 1 else f"{voz}_x{vel:g}"
         try:

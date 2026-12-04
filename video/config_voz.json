@@ -1,0 +1,9 @@
+{
+  "voz": "en-US-AndrewMultilingualNeural",
+  "velocidad": 1.5,
+  "decidido": "2026-12-04",
+  "quien": "Guillermo, tras escuchar 8 versiones (Jorge, Dalia, Álvaro y Andrew a 1.25x y 1.5x)",
+  "por_que": "Las voces de Microsoft por defecto le sonaban monótonas y lentas; Andrew (multilingüe) a 1.5x fue la que eligió. Puede variarse en el futuro.",
+  "como_cambiarla": "Edita 'voz' y 'velocidad' en este archivo. Para comparar varias a la vez: python3 voz_con_tiempos.py <voz1> <voz2> con VOZ_VELOCIDADES=\"1,1.25,1.5\". Voces de prueba: es-MX-JorgeNeural, es-MX-DaliaNeural, es-ES-AlvaroNeural, es-US-AlonsoNeural, en-US-BrianMultilingualNeural, en-US-AvaMultilingualNeural",
+  "notas": "Las pausas del guion se acortan en la misma proporción que la velocidad. 1.5x dura unos 37 s el guion del descuento; 1.0x unos 50 s."
+}
