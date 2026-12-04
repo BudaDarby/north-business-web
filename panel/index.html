@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel | North Business</title>
+<meta name="theme-color" content="#0a0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/norte.css">
+<style>
+.stat-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:8px 0 24px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat b{display:block;font-size:32px;line-height:1.1}.stat span{font-size:13px;color:var(--muted)}
+h2.sec{font-size:20px;margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.empty{color:var(--muted);padding:14px 4px}
+.login{max-width:420px;margin:12vh auto 0}
+.login input{margin:10px 0 12px}
+.btnp{background:var(--copper);color:#1a1006;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;width:100%}
+.btnp:disabled{opacity:.6;cursor:default}
+.linkbtn{background:none;border:0;color:var(--copper);font:inherit;cursor:pointer;padding:0}
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px;padding:6px 0 0}
+.bar{flex:1;background:var(--copper2);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bar i{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-style:normal;font-size:11px;color:var(--muted)}
+.bl{display:flex;gap:6px}.bl span{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="brand">NORTH <b>BUSINESS</b> · panel</span><span id="quien" class="hint"></span></header>
+
+  <section id="login" class="card login" hidden>
+    <h1 style="font-size:28px;margin:0 0 6px">Entrar</h1>
+    <p class="lead" style="font-size:16px;margin:0 0 6px">Te enviamos un enlace al correo. Sin contraseña.</p>
+    <form id="f" autocomplete="on">
+      <label for="email">Correo</label>
+      <input id="email" type="email" required autocomplete="email" inputmode="email">
+      <button class="btnp" id="enviar" type="submit">Enviarme el enlace</button>
+    </form>
+    <p id="msg" class="hint" role="status"></p>
+  </section>
+
+  <main id="app" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h1 style="font-size:32px;margin:6px 0">Medición</h1>
+      <span><button class="linkbtn" id="recargar">Actualizar</button> · <button class="linkbtn" id="salir">Salir</button></span>
+    </div>
+    <p class="hint" id="estado"></p>
+    <div id="aviso" class="note bad" hidden></div>
+
+    <div class="stat-row" id="totales"></div>
+
+    <h2 class="sec">Visitantes por día (últimos 14 días)</h2>
+    <div class="card"><div class="bars" id="barras"></div><div class="bl" id="etiquetas"></div></div>
+
+    <h2 class="sec">Por herramienta</h2>
+    <div class="card scroll" id="t-herr"></div>
+
+    <h2 class="sec">Por origen (código <code>?o=</code> o utm_source)</h2>
+    <div class="card scroll" id="t-origen"></div>
+
+    <h2 class="sec">Por publicación</h2>
+    <div class="card scroll" id="t-pub"></div>
+
+    <h2 class="sec">Por plataforma</h2>
+    <div class="card scroll" id="t-plat"></div>
+
+    <p class="foot">Conteos anónimos. Los visitantes se cuentan por un identificador aleatorio guardado en su navegador; “regresaron” son los que volvieron en otro día.</p>
+  </main>
+</div>
+<script src="../assets/vendor/supabase-2.120.0.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>
