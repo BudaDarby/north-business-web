@@ -8,11 +8,13 @@
 <meta name="theme-color" content="#0a0d0c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="en" href="https://north-business-web.pages.dev/break-even/">
+<link rel="alternate" hreflang="es" href="https://north-business-web.pages.dev/es/punto-de-equilibrio/">
 <link rel="stylesheet" href="../assets/norte.css">
 </head>
 <body data-nb-tool="break-even">
 <div class="wrap">
-  <header class="top"><a class="brand" href="../">NORTH <b>BUSINESS</b></a><a href="../">All tools</a></header>
+  <header class="top"><a class="brand" href="../">NORTH <b>BUSINESS</b></a><span><a href="../">All tools</a> · <a class="langsw" href="../es/punto-de-equilibrio/" hreflang="es" lang="es">Español</a></span></header>
   <h1>How many sales until you <em>actually</em> earn?</h1>
   <p class="lead">Free break-even calculator. Enter your numbers and see the exact point where you stop losing money. Your numbers are calculated in your browser and are never saved or sent.</p>
 
@@ -53,12 +55,15 @@
 
     <div class="sticky"><div class="card" id="out" aria-live="polite"></div></div>
   </div>
+  <div id="lead"></div>
   <p class="foot">Educational tool, not financial advice. Results are estimates based on the numbers you enter. Assumes your prices and variable costs stay constant and fixed costs do not change as you sell more.</p>
-  <p class="foot">We count visits and tool use anonymously to improve these tools. No personal data, no ad cookies, and the numbers you type never leave your browser. We honor Do Not Track.</p>
+  <p class="foot">We count visits and tool use anonymously to improve these tools. No ad cookies, and the numbers you type never leave your browser. We honor Do Not Track. If you choose to leave a contact below, we store only that and the tool you used it on.</p>
 </div>
+<script src="strings.js"></script>
 <script src="calc.js"></script>
 <script src="app.js"></script>
 <script src="../assets/track.js" defer></script>
+<script src="../assets/lead.js" defer></script>
 <script src="../assets/feed.js" defer></script>
 </body>
 </html>

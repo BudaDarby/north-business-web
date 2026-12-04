@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de punto de equilibrio | North Business</title>
+<meta name="description" content="Calculadora gratis de punto de equilibrio para pequeños negocios. Descubre cuántas ventas necesitas antes de empezar a ganar, incluyendo tu propio pago.">
+<meta name="theme-color" content="#0a0d0c">
+<link rel="alternate" hreflang="en" href="https://north-business-web.pages.dev/break-even/">
+<link rel="alternate" hreflang="es" href="https://north-business-web.pages.dev/es/punto-de-equilibrio/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/norte.css">
+</head>
+<body data-nb-tool="punto-de-equilibrio">
+<div class="wrap">
+  <header class="top"><a class="brand" href="../">NORTH <b>BUSINESS</b></a><span><a href="../">Todas las herramientas</a> · <a class="langsw" href="../../break-even/" hreflang="en" lang="en">English</a></span></header>
+  <h1>¿Cuántas ventas necesitas para ganar <em>de verdad</em>?</h1>
+  <p class="lead">Calculadora gratis de punto de equilibrio. Escribe tus números y mira el punto exacto donde dejas de perder dinero. Tus números se calculan en tu navegador y nunca se guardan ni se envían.</p>
+
+  <div class="grid">
+    <form class="card" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>1. Qué vendes</legend>
+        <div id="prods"></div>
+        <button type="button" class="btn" id="add">+ Vendo más de una cosa</button>
+        <p class="hint">Costo variable = lo que te cuesta cada vez que vendes una unidad (ingredientes, empaque, envío, comisiones de pago).</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Costos mensuales</legend>
+        <div class="field"><label for="fixed">Costos fijos al mes</label>
+          <input id="fixed" type="number" inputmode="decimal" min="0" step="any" value="1400">
+          <p class="hint">Lo que pagas vendas 1 o vendas 1,000: alquiler, cuotas de préstamos, software, seguros.</p></div>
+        <div class="field"><label for="pay">Tu propio pago al mes</label>
+          <input id="pay" type="number" inputmode="decimal" min="0" step="any" value="0">
+          <p class="hint">El costo que casi todos olvidan. ¿Cuánto necesitas llevarte a casa?</p></div>
+        <div class="row2">
+          <div class="field"><label for="days">Días que trabajas al mes</label><input id="days" type="number" inputmode="numeric" min="1" max="31" value="26"></div>
+          <div class="field"><label for="cur">Símbolo de moneda</label><input id="cur" type="text" maxlength="4" value="$"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Opcional</legend>
+        <div class="row2">
+          <div class="field"><label for="target">Ganancia que quieres al mes</label><input id="target" type="number" inputmode="decimal" min="0" step="any" value="1000"></div>
+          <div class="field"><label for="exp">Ventas que esperas al mes</label><input id="exp" type="number" inputmode="decimal" min="0" step="any" value="800"></div>
+        </div>
+        <div class="field"><label for="unit">¿Cómo se llama una venta?</label><input id="unit" type="text" maxlength="14" value="tazas"></div>
+      </fieldset>
+    </form>
+
+    <div class="sticky"><div class="card" id="out" aria-live="polite"></div></div>
+  </div>
+  <div id="lead"></div>
+  <p class="foot">Herramienta educativa, no es asesoría financiera. Los resultados son estimaciones con los números que escribes. Supone que tus precios y costos variables se mantienen y que los costos fijos no cambian al vender más.</p>
+  <p class="foot">Contamos visitas y uso de las herramientas de forma anónima para mejorarlas. Sin cookies de publicidad, y los números que escribes nunca salen de tu navegador. Respetamos Do Not Track. Si decides dejar un contacto arriba, guardamos solo eso y la herramienta donde lo dejaste.</p>
+</div>
+<script src="strings.js"></script>
+<script src="../../break-even/calc.js"></script>
+<script src="../../break-even/app.js"></script>
+<script src="../../assets/track.js" defer></script>
+<script src="../../assets/lead.js" defer></script>
+</body>
+</html>
