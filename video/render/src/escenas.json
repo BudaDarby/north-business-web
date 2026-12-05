@@ -1,0 +1,23 @@
+{
+  "video": "Impacto de un descuento (lunes)",
+  "voz": "en-US-AndrewMultilingualNeural x1.5",
+  "duracion_s": 36.94,
+  "escenas": [
+    {"archivo":"escena_00.png","inicio":0.1,"fin":1.9,"frase":"Le pusiste diez por ciento de descuento a tu producto"},
+    {"archivo":"escena_01.png","inicio":2.5,"fin":5.0,"frase":"Para ganar lo mismo tienes que vender treinta y tres por ciento más"},
+    {"archivo":"escena_02.png","inicio":5.8,"fin":6.7,"frase":"Vendes a cien dólares"},
+    {"archivo":"escena_03.png","inicio":7.8,"fin":8.5,"frase":"Te cuesta sesenta"},
+    {"archivo":"escena_04.png","inicio":9.8,"fin":10.5,"frase":"Te quedan cuarenta"},
+    {"archivo":"escena_05.png","inicio":12.0,"fin":13.2,"frase":"Con el descuento cobras noventa"},
+    {"archivo":"escena_06.png","inicio":14.1,"fin":14.8,"frase":"Te quedan treinta"},
+    {"archivo":"escena_07.png","inicio":16.4,"fin":18.6,"frase":"Una cuarta parte de tu ganancia desaparecida"},
+    {"archivo":"escena_08.png","inicio":19.4,"fin":21.1,"frase":"Por eso vender diez por ciento más no alcanza"},
+    {"archivo":"escena_09.png","inicio":21.8,"fin":23.1,"frase":"Necesitas vender un tercio más"},
+    {"archivo":"escena_10.png","inicio":23.6,"fin":24.5,"frase":"solo para quedar igual"},
+    {"archivo":"escena_11.png","inicio":26.0,"fin":28.8,"frase":"Y si el descuento es del tamaño de tu ganancia ya no hay ventas que lo arreglen"},
+    {"archivo":"escena_12.png","inicio":29.6,"fin":31.0,"frase":"Antes de bajar tu precio pregúntate"},
+    {"archivo":"escena_13.png","inicio":31.8,"fin":33.6,"frase":"cuántas ventas más necesito para que valga la pena"},
+    {"archivo":"escena_14.png","inicio":34.4,"fin":36.7,"frase":"Hice una calculadora gratis para saberlo. Está en el enlace"}
+  ],
+  "nota": "Imágenes 941x1672 aprox (9:16). Sin texto: los números y el enlace se ponen en el render."
+}

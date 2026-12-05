@@ -1,0 +1,45 @@
+name: render-video
+on:
+  push:
+    branches: [render-video]
+    paths: ['video/render/**', '.github/workflows/render-video.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Dependencias del sistema para Chrome y ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 libxkbcommon-x11-0 libxfixes3 libxcomposite1 libxdamage1 libgbm-dev libatk-bridge2.0-0 libcups2
+      - name: Instalar paquetes
+        working-directory: video/render
+        run: npm ci
+      - name: Fotogramas de revisión
+        working-directory: video/render
+        run: |
+          mkdir -p out
+          for f in 20 75 150 240 330 420 560 700 800 900 1000 1100; do
+            npx remotion still src/index.ts Descuento out/fotograma_$f.png --frame=$f || true
+          done
+      - name: Render del video
+        working-directory: video/render
+        run: |
+          /usr/bin/time -v npx remotion render src/index.ts Descuento out/descuento.mp4 --codec=h264 --crf=20 2>&1 | tee out/log_render.txt | tail -25
+      - name: Datos del archivo
+        working-directory: video/render
+        run: ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,pix_fmt -of default=nw=1 out/descuento.mp4 | tee out/info.txt
+      - name: Guardar resultados en la rama render-salida
+        run: |
+          git config user.name "norte-bot"
+          git config user.email "norte-bot@users.noreply.github.com"
+          git checkout -B render-salida
+          git add -f video/render/out
+          git commit -qm "Resultados del render"
+          git push -f origin render-salida
