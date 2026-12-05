@@ -36,8 +36,9 @@ const BLOQUES: Palabra[][] = (() => {
   PALABRAS.forEach((p) => porFrag.set(p.fragmento, [...(porFrag.get(p.fragmento) ?? []), p]));
   porFrag.forEach((ws) => {
     const n = Math.ceil(ws.length / 4);
-    const tam = Math.ceil(ws.length / n);
-    for (let k = 0; k < ws.length; k += tam) out.push(ws.slice(k, k + tam));
+    for (let k = 0; k < n; k++) {
+      out.push(ws.slice(Math.round((k * ws.length) / n), Math.round(((k + 1) * ws.length) / n)));
+    }
   });
   return out;
 })();
@@ -54,12 +55,12 @@ const Subtitulos: React.FC = () => {
   const bloque = BLOQUES[idx];
   const aparece = spring({frame: frame - Math.round(bloque[0].start * FPS), fps: FPS, config: {damping: 16, stiffness: 220}});
   return (
-    <div style={{position: 'absolute', top: 190, left: 60, right: 60, textAlign: 'center', fontFamily, fontWeight: 800, fontSize: 104, lineHeight: 1.08, textTransform: 'uppercase', transform: `scale(${0.92 + 0.08 * Math.min(1, aparece)})`, opacity: Math.min(1, aparece * 1.4)}}>
+    <div style={{position: 'absolute', top: 190, left: 60, right: 60, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 30, rowGap: 4, fontFamily, fontWeight: 800, fontSize: 104, lineHeight: 1.08, textTransform: 'uppercase', transform: `scale(${0.92 + 0.08 * Math.min(1, aparece)})`, opacity: Math.min(1, aparece * 1.4)}}>
       {bloque.map((p, k) => {
         const activa = ahora >= p.start && ahora < p.end + 0.03;
         const dicha = ahora >= p.end;
         return (
-          <span key={k} style={{color: activa ? ORO : dicha ? '#ffffff' : 'rgba(255,255,255,0.62)', textShadow: '0 4px 0 rgba(0,0,0,0.55), 0 0 28px rgba(0,0,0,0.75)', WebkitTextStroke: '3px rgba(10,13,12,0.85)', paintOrder: 'stroke fill', marginRight: 22, display: 'inline-block', transform: activa ? 'scale(1.08)' : 'scale(1)'}}>
+          <span key={k} style={{color: activa ? ORO : dicha ? '#ffffff' : 'rgba(255,255,255,0.62)', textShadow: '0 4px 0 rgba(0,0,0,0.55), 0 0 28px rgba(0,0,0,0.75)', WebkitTextStroke: '3px rgba(10,13,12,0.85)', paintOrder: 'stroke fill', display: 'inline-block', transform: activa ? 'scale(1.08)' : 'scale(1)'}}>
             {p.word.replace(/[.,;:!¿?¡]/g, '')}
           </span>
         );
