@@ -11,6 +11,7 @@
       body: 'Leave your email or WhatsApp and we will tell you when a new tool comes out. We will only write about North Business tools, and every message tells you how to stop.',
       email: 'Email', wa: 'WhatsApp (optional)', waHint: 'With country code, for example +503…',
       consent: 'I agree to receive messages about new North Business tools at the contact I gave.',
+      paid: 'Optional: I would also like to hear about paid help with this.',
       send: 'Notify me', sending: 'Sending…',
       ok: 'Done. We will tell you when the next tool is ready.',
       e_sin_contacto: 'Add an email or a WhatsApp number.', e_email_invalido: 'That email does not look right.',
@@ -22,6 +23,7 @@
       body: 'Deja tu correo o tu WhatsApp y te avisamos cuando salga una herramienta nueva. Solo te escribiremos sobre herramientas de North Business y cada mensaje te dirá cómo dejar de recibirlos.',
       email: 'Correo', wa: 'WhatsApp (opcional)', waHint: 'Con código de país, por ejemplo +503…',
       consent: 'Acepto recibir mensajes sobre nuevas herramientas de North Business en el contacto que dejé.',
+      paid: 'Opcional: también me interesa saber de ayuda de pago con esto.',
       send: 'Avísenme', sending: 'Enviando…',
       ok: 'Listo. Te avisamos cuando la próxima herramienta esté lista.',
       e_sin_contacto: 'Agrega un correo o un número de WhatsApp.', e_email_invalido: 'Ese correo no parece correcto.',
@@ -62,9 +64,12 @@
   var cl = el('label', { 'class': 'chk' });
   var cb = el('input', { type: 'checkbox' });
   cl.appendChild(cb); cl.appendChild(document.createTextNode(' ' + S.consent));
+  var pl = el('label', { 'class': 'chk' });
+  var paid = el('input', { type: 'checkbox' });
+  pl.appendChild(paid); pl.appendChild(document.createTextNode(' ' + S.paid));
   var btn = el('button', { type: 'submit', 'class': 'btnp' }, S.send);
   var msg = el('p', { 'class': 'hint', role: 'status', 'aria-live': 'polite' });
-  [f1, f2, trap, cl, btn, msg].forEach(function (n) { f.appendChild(n); });
+  [f1, f2, trap, cl, pl, btn, msg].forEach(function (n) { f.appendChild(n); });
   card.appendChild(f);
   host.appendChild(card);
 
@@ -79,7 +84,7 @@
     var o = store('sessionStorage', 'nb_o');
     var body = JSON.stringify({
       slug: tool, email: email.value, whatsapp: wa.value, visitante: vid, codigo: o || null,
-      consentimiento: true, idioma: lang, web: web.value
+      consentimiento: true, idioma: lang, web: web.value, ayuda_de_pago: paid.checked
     });
     fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: body })
       .then(function (r) {
