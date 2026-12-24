@@ -55,6 +55,10 @@ svg{width:100%;height:auto;display:block}
 .vb{padding:12px 14px}.vb h3{margin:6px 0 4px;font-size:17px;line-height:1.25}.vb p{margin:0;color:var(--muted);font-size:13px}
 #watch .note{display:block;color:var(--text)}
 [hidden]{display:none!important}
+.feature{border-color:var(--copper);margin:0 0 -10px}
+.chips{font-size:13px;color:var(--muted);margin:8px 0 0}
+.chip{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:6px 12px;margin:4px 4px 0 0;font:inherit;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--copper)}
 /* Captura opcional de contacto */
 .lead{margin:0 0 28px}.lead h2{margin:0 0 6px;font-size:22px}
 .lead .field{max-width:420px}

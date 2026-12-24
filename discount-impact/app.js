@@ -75,5 +75,8 @@
   }
 
   $('f').addEventListener('input', function () { edited = true; render(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-discount]'), function (b) {
+    b.addEventListener('click', function () { $('discount').value = b.getAttribute('data-discount'); edited = true; render(); });
+  });
   render();
 })();
