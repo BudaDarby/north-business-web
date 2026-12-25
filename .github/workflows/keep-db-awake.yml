@@ -1,4 +1,4 @@
-# Supabase pauses free projects after 7 days of low activity. One small read a day keeps the metrics database awake.
+# Supabase pauses free projects after 7 days of low activity. One small call a day keeps the metrics database awake.
 # Uses only the public (publishable) values the site already serves at /api/config. Adds no events.
 name: keep-db-awake
 on:
@@ -11,12 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Read one row
+      - name: Ask the database for an answer
         run: |
           set -euo pipefail
           cfg=$(curl -fsS https://north-business-web.pages.dev/api/config)
           url=$(echo "$cfg" | jq -r .url)
           key=$(echo "$cfg" | jq -r .key)
-          code=$(curl -sS -o /dev/null -w '%{http_code}' "$url/rest/v1/herramientas?select=slug&limit=1" -H "apikey: $key")
-          echo "HTTP $code"
-          case "$code" in 200|401|403) exit 0 ;; *) exit 1 ;; esac
+          # A call the database itself must answer: it rejects the made-up event type before writing anything.
+          body=$(curl -sS "$url/rest/v1/rpc/registrar_evento" -H "apikey: $key" -H 'content-type: application/json' \
+            -d '{"p_tipo":"ping","p_slug":"home","p_codigo":null,"p_visitante":"daily-ping","p_datos":null}')
+          echo "$body"
+          echo "$body" | grep -q 'tipo_invalido'
