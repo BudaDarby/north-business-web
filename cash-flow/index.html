@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cash flow calculator: profitable but out of cash? | North Business</title>
+<meta name="description" content="Free calculator for small businesses. See when slow payments leave you without cash, even while you make a profit.">
+<meta name="theme-color" content="#0a0d0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/norte.css">
+</head>
+<body data-nb-tool="cash-flow">
+<div class="wrap">
+  <header class="top"><a class="brand" href="../">NORTH <b>BUSINESS</b></a><span><a href="../">All tools</a></span></header>
+  <h1>Making a profit, <em>running out of cash?</em></h1>
+  <p class="lead">Customers who pay late can sink a profitable business. Enter your numbers and see your cash month by month. Calculated in your browser and never saved or sent.</p>
+
+  <div class="grid">
+    <form class="card" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>1. A normal month</legend>
+        <div class="row2">
+          <div class="field"><label for="cash">Cash you have today</label><input id="cash" type="number" inputmode="decimal" min="0" step="any" value="3000"></div>
+          <div class="field"><label for="sales">Sales per month</label><input id="sales" type="number" inputmode="decimal" min="0" step="any" value="6000"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="goods">Cost of those sales</label><input id="goods" type="number" inputmode="decimal" min="0" step="any" value="4000"><p class="hint">Materials, stock and labor for what you sell.</p></div>
+          <div class="field"><label for="fixed">Other bills per month</label><input id="fixed" type="number" inputmode="decimal" min="0" step="any" value="0"><p class="hint">Rent, software, your own pay.</p></div>
+        </div>
+        <div class="field"><label for="cur">Currency symbol</label><input id="cur" type="text" maxlength="4" value="$"></div>
+      </fieldset>
+      <fieldset>
+        <legend>2. When money moves</legend>
+        <div class="row2">
+          <div class="field"><label for="later">% of each sale paid later</label><input id="later" type="number" inputmode="decimal" min="0" step="any" value="100"><p class="hint">With a 50% deposit, this is 50.</p></div>
+          <div class="field"><label for="delay">They pay the rest</label><select id="delay"><option value="0">the same month</option><option value="1">1 month later</option><option value="2" selected>2 months later</option><option value="3">3 months later</option></select></div>
+        </div>
+        <div class="field"><label for="supplier">You pay the cost of sales</label><select id="supplier"><option value="0" selected>the same month</option><option value="1">1 month later</option></select></div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Optional</legend>
+        <div class="row2">
+          <div class="field"><label for="owed">Already owed to you, arriving in month 1</label><input id="owed" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+          <div class="field"><label for="growth">Sales growth per month (%)</label><input id="growth" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="sticky"><div class="card" id="out" aria-live="polite"></div></div>
+  </div>
+  <div id="lead"></div>
+  <p class="foot">Educational tool, not financial advice. A simplified estimate based on the numbers you enter: it leaves out taxes, loans and one-off purchases.</p>
+  <p class="foot">We count visits and tool use anonymously to improve these tools. No ad cookies, and the numbers you type never leave your browser. We honor Do Not Track. If you choose to leave a contact below, we store only that and the tool you used it on.</p>
+</div>
+<script src="strings.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script src="../assets/track.js" defer></script>
+<script src="../assets/lead.js" defer></script>
+</body>
+</html>

@@ -17,8 +17,8 @@ h1 em{font-style:normal;color:var(--copper)}
 fieldset{border:0;margin:0 0 22px;padding:0}
 legend{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);margin-bottom:10px;padding:0}
 label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
-input[type=text],input[type=number]{width:100%;background:var(--field);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;font-size:17px}
-input:focus{outline:2px solid var(--copper);outline-offset:1px;border-color:transparent}
+input[type=text],input[type=number],select{width:100%;background:var(--field);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;font-size:17px}
+input:focus,select:focus{outline:2px solid var(--copper);outline-offset:1px;border-color:transparent}
 .hint{font-size:13px;color:var(--muted);margin:5px 0 0}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{margin-bottom:14px}
