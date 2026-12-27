@@ -78,3 +78,4 @@ input[type=email],input[type=tel]{width:100%;background:var(--field);border:1px 
 .qt th{text-align:left;font-weight:600;color:var(--muted);font-size:13px;padding:6px 8px;border-bottom:1px solid var(--line)}
 .qt td{padding:8px;border-bottom:1px solid var(--line)}
 .qt tr.no td{color:var(--red)}
+.headline.bad b{color:var(--red)}

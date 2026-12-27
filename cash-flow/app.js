@@ -17,7 +17,7 @@
     if (msg) { out.innerHTML = '<p class="err">' + msg + '</p>'; return; }
     if (edited && window.NB) window.NB.track('resultado'); // solo avisa que se usó; nunca envía los números
 
-    var h = '<p class="headline">' + (r.firstNegative ? fmt(LX.headOut, r.firstNegative, money(r.needed)) : fmt(LX.headOk, money(r.lowest), r.lowestMonth)) + '</p>';
+    var h = '<p class="headline' + (r.firstNegative ? ' bad' : '') + '">' + (r.firstNegative ? fmt(LX.headOut, r.firstNegative, money(r.needed)) : fmt(LX.headOk, money(r.lowest), r.lowestMonth)) + '</p>';
     h += '<div class="kpis">';
     h += '<div class="kpi"><b>' + money(r.profit) + '</b><span>' + LX.kProfit + '</span></div>';
     h += '<div class="kpi"><b>' + money(r.lowest) + '</b><span>' + LX.kLowest + '</span></div>';
