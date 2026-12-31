@@ -21,7 +21,8 @@
     // El error clásico: sumar N% de recargo creyendo que es un margen de N%.
     var n = out.markup;
     if (n > 0 && n < 100) {
-      var wanted = cost / (1 - n / 100);   // precio si N% fuera de verdad el margen
+      // precio si N% fuera de verdad el margen, subido al centavo como se cobra (10 y 30% -> 14.29)
+      var wanted = Math.ceil(cost / (1 - n / 100) * 100 - 1e-6) / 100;
       out.mistake = {
         n: n,
         realMargin: n / (100 + n) * 100,
